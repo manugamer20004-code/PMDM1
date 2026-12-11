@@ -3,6 +3,7 @@ package com.example.ejerciciot9;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -78,7 +79,16 @@ public class DetalleActivity extends AppCompatActivity {
                     }
                 },
                 error -> {
-                    Log.e("API", "Error al pedir el detalle: " + error.toString());
+                    ivImagen.setVisibility(View.GONE);
+                    tvTitulo.setVisibility(View.GONE);
+                    tvSubtitulo.setVisibility(View.GONE);
+                    tvError.setVisibility(View.VISIBLE);
+
+                    if (error.networkResponse != null && error.networkResponse.statusCode == 404) {
+                        tvError.setText("Este elemento ya no está en el servidor");
+                    } else {
+                        tvError.setText("No se ha podido conectar con el servidor");
+                    }
                 });
 
         cola.add(peticion);
