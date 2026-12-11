@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 
 import java.util.List;
+import android.content.Intent;
 
 public class AdaptadorClaseVideojuegos
         extends RecyclerView.Adapter<AdaptadorClaseVideojuegos.ViewHolder> {
@@ -50,6 +51,11 @@ public class AdaptadorClaseVideojuegos
         Glide.with(holder.itemView.getContext())
                 .load(videojuego.getImagen())
                 .into(holder.imgPortada);
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), DetalleActivity.class);
+            intent.putExtra("id", videojuego.getId());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override

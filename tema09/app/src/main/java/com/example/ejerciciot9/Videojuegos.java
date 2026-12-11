@@ -1,4 +1,5 @@
 package com.example.ejerciciot9;
+
 public class Videojuegos {
     private int id;
     private String titulo;
@@ -12,8 +13,19 @@ public class Videojuegos {
         this.imagen = imagen;
     }
 
-    public int getId() { return id; }
-    public String getTitulo() { return titulo; }
-    public String getPlataforma() { return plataforma; }
-    public String getImagen() { return imagen; }
+    public int getId() {
+        return id;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public String getPlataforma() {
+        return plataforma;
+    }
+
+    public String getImagen() {
+        return imagen;
+    }
 }
